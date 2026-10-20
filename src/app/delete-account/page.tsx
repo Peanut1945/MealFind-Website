@@ -1,13 +1,14 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { DeleteAccountForm } from '@/components/sections/DeleteAccountForm';
 import type { LegalSection } from '@/components/sections/LegalPage';
 import { LegalPage } from '@/components/sections/LegalPage';
 import { ogImage, siteConfig } from '@/lib/site';
 
 const title = 'Delete your MealFind account';
 const description =
-  'How to delete your MealFind account and its data, in the app or by email, and what we keep afterwards.';
+  'Delete your MealFind account and its data right here, in the app or by email, and see what we keep afterwards.';
 const url = `${siteConfig.url}/delete-account/`;
 
 /**
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = '11 October 2026';
+const LAST_UPDATED = '20 October 2026';
 
 /** Opens a mail client with the request already written; the address is also shown as text. */
 const REQUEST_SUBJECT = 'Delete my MealFind account';
@@ -52,6 +53,8 @@ const requestEmail = `mailto:${siteConfig.email}?subject=${encodeURIComponent(RE
  * asks for three things: the app's name, the steps to request deletion, and
  * what is deleted or kept. Keep all three true to the app.
  *
+ * - The form deletes the sign-in only; the onAccountDeleted function does the
+ *   rest (see src/lib/accountDeletion.ts).
  * - The in-app steps follow the Account tab (VinTest app/(tabs)/Account.tsx).
  * - "What gets deleted" is users/<uid> plus the records the onAccountDeleted
  *   function clears (VinTest functions/src/account/purge.ts). A new place that
@@ -61,11 +64,24 @@ const requestEmail = `mailto:${siteConfig.email}?subject=${encodeURIComponent(RE
  */
 const sections: LegalSection[] = [
   {
+    id: 'on-this-page',
+    heading: 'Delete it here',
+    body: (
+      <>
+        <p>
+          Sign in with the email address and password you use in the app, then confirm.
+          You don&rsquo;t need the app on your phone.
+        </p>
+        <DeleteAccountForm />
+      </>
+    ),
+  },
+  {
     id: 'in-the-app',
     heading: 'Delete it in the app',
     body: (
       <>
-        <p>The quickest way, on iPhone or Android. It takes effect straight away.</p>
+        <p>On iPhone or Android. It takes effect straight away.</p>
         <ol>
           <li>
             Open MealFind and go to the <strong>Account</strong> tab (the person icon,
@@ -91,8 +107,8 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          If you no longer have the app, or can&rsquo;t sign in, email us and
-          we&rsquo;ll delete your account for you.
+          If you can&rsquo;t sign in, email us and we&rsquo;ll delete your account for
+          you.
         </p>
         <ol>
           <li>
@@ -150,8 +166,8 @@ const sections: LegalSection[] = [
           </li>
         </ul>
         <p>
-          Deleting in the app removes all of this at once. If you ask by email, it all
-          goes when we carry out your request.
+          Deleting on this page or in the app removes all of this within a few
+          minutes. If you ask by email, it all goes when we carry out your request.
         </p>
       </>
     ),
@@ -194,7 +210,7 @@ export default function DeleteAccountPage() {
   return (
     <LegalPage
       title={title}
-      summary="How to delete your account and its data, in the app or by email, and what happens to it."
+      summary="Delete your account and its data on this page, in the app or by email, and see what happens to it."
       date={LAST_UPDATED}
       dateLabel="Last updated"
       appliesTo="the MealFind app on iPhone and Android"

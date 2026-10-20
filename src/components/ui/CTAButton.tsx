@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
-type Variant = 'primary' | 'secondary' | 'light' | 'ghost';
+type Variant = 'primary' | 'secondary' | 'light' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
 
 const VARIANT_CLASS: Record<Variant, string> = {
@@ -17,6 +17,9 @@ const VARIANT_CLASS: Record<Variant, string> = {
   light: 'bg-cream text-forest hover:bg-white shadow-[0_6px_20px_-8px_rgb(0_0_0/0.35)]',
   /** Text-only, for tertiary links that still want the button hit area. */
   ghost: 'bg-transparent text-forest hover:bg-forest/5',
+  /** Solid red pill for the one action that can't be undone (/delete-account). */
+  danger:
+    'bg-[#a8322a] text-cream hover:bg-[#8c2922] shadow-[0_1px_2px_rgb(168_50_42/0.2)] hover:shadow-[0_6px_16px_-6px_rgb(168_50_42/0.5)]',
 };
 
 const SIZE_CLASS: Record<Size, string> = {
@@ -34,6 +37,8 @@ interface CTAButtonProps {
   className?: string;
   type?: 'button' | 'submit';
   onClick?: () => void;
+  /** `<button>` only: greys it out and ignores presses, e.g. while a request is in flight. */
+  disabled?: boolean;
   /** Opens in a new tab and adds the required rel + assistive-text hint. */
   external?: boolean;
   /** Extra context for screen readers when the label alone is ambiguous. */
@@ -44,7 +49,8 @@ const BASE =
   'inline-flex items-center justify-center gap-2 rounded-full font-medium tracking-[-0.01em] ' +
   'transition-[background-color,box-shadow,border-color,transform] duration-200 ease-out ' +
   'active:translate-y-px motion-reduce:active:translate-y-0 ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-3 whitespace-nowrap';
+  'focus-visible:outline-2 focus-visible:outline-offset-3 whitespace-nowrap ' +
+  'disabled:pointer-events-none disabled:opacity-60';
 
 /**
  * The site's pill button, as an anchor or a real `<button>`.
@@ -65,6 +71,7 @@ export function CTAButton({
   className,
   type = 'button',
   onClick,
+  disabled = false,
   external = false,
   ...aria
 }: CTAButtonProps) {
@@ -92,7 +99,7 @@ export function CTAButton({
   }
 
   return (
-    <button type={type} className={classes} onClick={onClick} {...aria}>
+    <button type={type} className={classes} onClick={onClick} disabled={disabled} {...aria}>
       {children}
     </button>
   );
