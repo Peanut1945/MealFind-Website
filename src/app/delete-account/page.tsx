@@ -160,9 +160,15 @@ const sections: LegalSection[] = [
             ratings and votes.
           </li>
           <li>
+            Family mode and the creator programme: your place in a family, a creator
+            application, and your creator page. Recipes you listed stay in the
+            library without your name.
+          </li>
+          <li>
             The records we keep for your account behind the scenes: daily usage counts
-            for the free limits, your notification history, and any support messages
-            you&rsquo;ve sent us.
+            for the free limits, your votes as we count them, the recipes counted
+            toward the recipe of the week, your notification history and the phones
+            they go to, and any support messages you&rsquo;ve sent us.
           </li>
         </ul>
         <p>

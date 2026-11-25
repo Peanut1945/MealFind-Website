@@ -79,6 +79,17 @@ const nextConfig: NextConfig = {
           // the matching block in firebase.json.
           return [
             {
+              // No page is meant to sit inside another site's frame, the
+              // delete-account form least of all — as firebase.json says.
+              source: '/:path*',
+              headers: [
+                { key: 'X-Frame-Options', value: 'DENY' },
+                { key: 'Content-Security-Policy', value: "frame-ancestors 'none'" },
+                { key: 'X-Content-Type-Options', value: 'nosniff' },
+                { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+              ],
+            },
+            {
               source: '/.well-known/apple-app-site-association',
               headers: [
                 { key: 'Content-Type', value: 'application/json' },
