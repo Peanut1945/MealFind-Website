@@ -3,11 +3,11 @@ import Image from 'next/image';
 import { cn } from '@/lib/cn';
 
 /**
- * The MealFind mark — the mortar and pestle from the master artwork.
+ * The MealFind mark — Basil, the leaf (the logo since 7 December 2026).
  *
- * Cropped out of `Logo.png` by `scripts/generate-logo-assets.mjs`, which also
- * emits the favicon and home-screen icons from the same source, so the tab, the
- * nav and the iOS icon can never drift apart.
+ * Made from `assets/Logo2.0-cutout.png` by `scripts/generate-logo-assets.mjs`,
+ * which also emits the favicon and home-screen icons from the same drawing, so
+ * the tab, the nav and the iOS icon can never drift apart.
  *
  * Size it the way the inline icons are sized — `className="size-6"` — rather
  * than through `width`/`height`; those are the intrinsic dimensions and exist

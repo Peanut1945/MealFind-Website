@@ -116,7 +116,7 @@ export const metadata: Metadata = {
    * Next's automatic detection of an `app/icon.*` file, so omitting an entry
    * here silently drops that link altogether.
    *
-   * All of them are cropped from `Logo.png` by
+   * All of them are made from the Basil logo (`assets/Logo2.0.png`) by
    * `scripts/generate-logo-assets.mjs`. Two raster sizes rather than one: the
    * mark is detailed enough that browsers downscaling 512px to a 16px tab
    * render it as mush, so 32 is offered as the tab-sized original.
