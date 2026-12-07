@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import type { LegalSection } from '@/components/sections/LegalPage';
 import { LegalPage } from '@/components/sections/LegalPage';
@@ -38,7 +39,7 @@ export const metadata: Metadata = {
   },
 };
 
-const LAST_UPDATED = '19 July 2026';
+const LAST_UPDATED = '7 December 2026';
 
 /**
  * The policy itself.
@@ -113,7 +114,10 @@ const sections: LegalSection[] = [
         <p>
           These cookies help us understand how MealFind is used, including which
           features are most popular and where improvements can be made. Information
-          collected is generally aggregated and does not directly identify you.
+          collected is generally aggregated and does not directly identify you. In
+          the app they are used only for statistics, never for advertising, and you
+          can switch them off under Settings, &ldquo;Share usage data&rdquo; (see
+          the <Link href="/privacy/#analytics">privacy policy</Link>).
         </p>
 
         <h3>Functional cookies</h3>
@@ -162,6 +166,10 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>You can manage or delete cookies through your browser or device settings.</p>
+        <p>
+          In the MealFind app, you can switch analytics off at any time under Settings,
+          &ldquo;Share usage data&rdquo;.
+        </p>
         <p>
           If you disable essential cookies or similar technologies, some features of
           MealFind may not function correctly.

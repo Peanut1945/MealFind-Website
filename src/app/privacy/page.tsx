@@ -107,6 +107,11 @@ const sections: LegalSection[] = [
             zone, when you last opened the app, and a notification token if you allow
             notifications.
           </li>
+          <li>
+            Usage information: how you use the app, such as the screens you open and
+            the features you use, unless you switch this off (see &ldquo;Analytics&rdquo;
+            below).
+          </li>
           <li>Communications you send us, including support messages.</li>
           <li>
             Content you share, including recipes, ratings, a creator profile and anything
@@ -159,10 +164,11 @@ const sections: LegalSection[] = [
       <>
         <p>
           We process personal data to perform our contract with you (including providing
-          a paid plan you have bought), comply with legal obligations, pursue legitimate
-          interests such as improving and securing MealFind, and where required, based
-          on your consent (for example, analytics, personalised advertising, certain
-          cookies or marketing).
+          a paid plan you have bought), to comply with legal obligations, and to pursue
+          our legitimate interests in running, improving and securing MealFind,
+          including measuring how the app is used (see &ldquo;Analytics&rdquo;). Where
+          the law requires it, we rely on your consent, for example for personalised
+          advertising and marketing.
         </p>
         <p>
           Allergies and some dietary requirements can reveal information about your
@@ -289,6 +295,10 @@ const sections: LegalSection[] = [
           users. If you delete your account, your profile and application are deleted;
           recipes you listed stay in the library with your name removed.
         </p>
+        <p>
+          Creators can see how many people viewed their recipes, as totals that never
+          say who.
+        </p>
       </>
     ),
   },
@@ -414,22 +424,61 @@ const sections: LegalSection[] = [
     body: (
       <>
         <p>
-          With your agreement, given when you create an account, MealFind uses Google
-          Analytics for Firebase to understand how the app is used. It records events
-          such as screens opened, recipes viewed, saved and cooked, searches (including
-          the words searched for), ratings, and errors, together with your app version,
-          platform and a random identifier for your account. Guests are never measured.
+          MealFind uses Google Analytics for Firebase to understand how the app is used,
+          so that we can fix problems and make it better: for example, which features
+          and recipes people use, where people get stuck, and how many people view the
+          recipes our creators list. This applies to everyone who uses the app,
+          including guests, unless they switch it off (see below). Nothing is recorded
+          while you are signed out.
+        </p>
+        <p>
+          It records events such as screens opened, recipes viewed, saved and cooked,
+          searches (including the words searched for), ratings, and errors. With them
+          it records information about your phone and the app, such as the phone&rsquo;s
+          model, operating system and language, the app version, your approximate
+          location (country and city, worked out from your IP address, which Google
+          does not keep), a random identifier for the app on your phone and a random
+          identifier for your account.
+        </p>
+        <p>
+          We use this information only to produce statistics that help us run and
+          improve MealFind. We do not use it for advertising: it is not used to choose
+          or measure adverts, it is not linked to your phone&rsquo;s advertising
+          identifier, and Google&rsquo;s advertising features are switched off for it.
+          We do not sell it.
+        </p>
+        <p>
+          <strong>Why we can do this.</strong> We rely on our legitimate interest in
+          understanding and improving MealFind. Under UK law (the Privacy and Electronic
+          Communications Regulations, as amended by the Data (Use and Access) Act 2025),
+          storing and reading information on your phone only to produce statistics that
+          help us improve our service does not need your consent, as long as we tell you
+          about it and you can object simply and free of charge.
+        </p>
+        <p>
+          <strong>How to switch it off.</strong> In MealFind, go to Account, then
+          Settings, and turn off &ldquo;Share usage data&rdquo;. Analytics stops on that
+          phone straight away, and what the analytics software keeps on the phone is
+          cleared. The setting belongs to the phone you change it on, so if you use
+          MealFind on more than one phone, turn it off on each. You can also object, or
+          ask us to delete the analytics data linked to your account, by emailing us at{' '}
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
         </p>
         <p>
           The analytics data, the ratings you give meals after cooking them, and
           records of the notifications we send are stored in Google BigQuery, in the
-          EU. They are kept after you delete your
-          account, but only with the random identifier your account had, which after
-          deletion is no longer connected to your email or any other detail of yours.
+          EU. They are kept after you delete your account, but only with the random
+          identifiers described above, which after deletion are no longer connected to
+          your email or any other detail of yours.
         </p>
         <p>
-          To withdraw your consent to analytics, email us at{' '}
-          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
+          <strong>Recipe views.</strong> Separately from Google Analytics, MealFind
+          counts how many people open each recipe each day, to rank recipes such as
+          &ldquo;Top recipes&rdquo; and to show creators how many people viewed
+          theirs. The app records which account opened which recipe that day; within
+          about a day, our servers turn those records into totals and delete them. This
+          is part of how the app works, so it is not affected by &ldquo;Share usage
+          data&rdquo;.
         </p>
       </>
     ),
@@ -538,8 +587,8 @@ const sections: LegalSection[] = [
           </li>
           <li>Prices read from receipts, which were never linked to you.</li>
           <li>
-            Analytics, meal ratings and records of notifications sent, with only the
-            random identifier your account had (see &ldquo;Analytics&rdquo;).
+            Analytics, meal ratings and records of notifications sent, with only random
+            identifiers (see &ldquo;Analytics&rdquo;).
           </li>
           <li>
             A subscription&rsquo;s purchase record, with the link to you removed (see
@@ -565,7 +614,10 @@ const sections: LegalSection[] = [
           <li>Correction of inaccurate information</li>
           <li>Deletion of your data</li>
           <li>Restriction of processing</li>
-          <li>Object to processing</li>
+          <li>
+            Object to processing, including analytics, which you can also switch off
+            yourself (see &ldquo;Analytics&rdquo; above)
+          </li>
           <li>Data portability</li>
           <li>
             Withdrawal of consent where applicable, including for personalised
@@ -601,8 +653,10 @@ const sections: LegalSection[] = [
         <ul>
           <li>Keep you signed in.</li>
           <li>Remember your preferences.</li>
-          <li>Understand how MealFind is used.</li>
-          <li>Improve our services.</li>
+          <li>
+            Understand how MealFind is used and improve it, which you can switch off
+            in the app (see &ldquo;Analytics&rdquo;).
+          </li>
           <li>Show and measure adverts, where you have agreed.</li>
         </ul>
         <p>
