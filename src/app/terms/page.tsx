@@ -39,7 +39,16 @@ export const metadata: Metadata = {
   },
 };
 
-const EFFECTIVE_DATE = '13 July 2026';
+const EFFECTIVE_DATE = '7 December 2026';
+
+/** Who MealFind is, as the law asks a seller to say (the owners, 2026-12-07).
+ *  The same in the privacy policy, which names it as the controller. A
+ *  company's website must also show its registered number: add it beside the
+ *  name when it is known. */
+const TRADER = {
+  company: 'MealFind Ltd',
+  address: 'Jandacott, Scrubbets Lane, Tetbury, Gloucestershire, GL8 8YG, United Kingdom',
+};
 
 /** Unnumbered lead-in — the terms proper start at clause 1. */
 const welcome: LegalAside = {
@@ -79,6 +88,12 @@ const sections: LegalSection[] = [
           MealFind is a platform that helps users discover recipes, compare
           supermarket prices, receive recipe recommendations, and access related food
           and cooking features.
+        </p>
+        <p>
+          MealFind is run by {TRADER.company}, a company registered in England and Wales
+          (&ldquo;MealFind&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;). Our registered
+          office is {TRADER.address}, and you can email us at{' '}
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>.
         </p>
         <p>We may update or improve the Service at any time.</p>
       </>
@@ -162,6 +177,11 @@ const sections: LegalSection[] = [
           <li>Remain the owner of your content.</li>
         </ul>
         <p>
+          When MealFind writes a recipe for you from your search, that recipe becomes
+          part of MealFind&rsquo;s shared recipe library, where other users can find and
+          cook it.
+        </p>
+        <p>
           We reserve the right to remove content that violates these Terms or
           applicable law.
         </p>
@@ -220,6 +240,171 @@ const sections: LegalSection[] = [
           AI-generated responses may occasionally be inaccurate or incomplete and
           should not be relied upon as professional dietary, nutritional, or medical
           advice.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'subscriptions',
+    heading: 'Subscriptions and payments',
+    body: (
+      <>
+        <p>
+          MealFind has a free plan (Basic) and two paid plans, which renew
+          automatically each month until you cancel:
+        </p>
+        <ul>
+          <li>
+            <strong>Premium</strong>: &pound;6.99 per month.
+          </li>
+          <li>
+            <strong>Family</strong>: &pound;12.99 per month, for up to five people in
+            one MealFind family.
+          </li>
+        </ul>
+        <p>Both paid plans are free of adverts (see &ldquo;Advertising&rdquo;).</p>
+        <p>
+          These are the UK prices, including VAT. In other countries the price is set
+          in your local currency by the app store. The price that applies to you is the
+          one shown in the app and by the app store before you confirm the purchase.
+          The features each plan includes are listed on the Subscription plan page in
+          the app.
+        </p>
+        <p>
+          <strong>Buying through the app store.</strong> Subscriptions are sold and
+          billed by the app store you buy through (currently Apple&rsquo;s App Store),
+          under that store&rsquo;s own terms as well as these Terms. Payment is
+          charged to your App Store account when you confirm the purchase. We never
+          see or store your card details.
+        </p>
+        <p>
+          <strong>Automatic renewal.</strong> Your subscription renews automatically
+          for another month unless you turn off automatic renewal at least 24 hours
+          before the end of the current period. Your account is charged for the
+          renewal within the 24 hours before the current period ends. If a renewal
+          payment fails, the app store may try again for a time, and you may keep
+          access while it does.
+        </p>
+        <p>
+          <strong>Free trial.</strong> Where a free trial is offered (currently
+          7 days), it is shown before you confirm. Apple allows one free trial per Apple
+          Account across both paid plans. Unless you cancel at least 24 hours before the
+          trial ends, it turns into a paid subscription and you are charged the monthly
+          price.
+        </p>
+        <p>
+          <strong>Cancelling.</strong> You can cancel at any time in your App Store
+          account settings (on iPhone: Settings, then your name, then Subscriptions),
+          or through &ldquo;Manage subscription&rdquo; in the app. Cancelling stops
+          the next renewal; you keep your plan until the end of the period you have
+          paid for. <strong>Deleting the app, or deleting your MealFind account, does
+          not cancel your subscription.</strong> Only the app store can do that.
+        </p>
+        <p>
+          <strong>Refunds.</strong> Payments are taken by the app store, so refunds are
+          handled by the app store under its own policies. For Apple, you can request
+          one at{' '}
+          <a href="https://reportaproblem.apple.com/" target="_blank" rel="noreferrer">
+            reportaproblem.apple.com
+          </a>
+          . If a payment is refunded, the plan it paid for ends. Nothing in these Terms
+          affects your statutory rights as a consumer.
+        </p>
+        <p>
+          <strong>Your subscription and your MealFind account.</strong> A subscription
+          belongs to the MealFind account you were signed in to when you bought it, and
+          cannot be moved to a different MealFind account. If you delete your MealFind
+          account, you can restore an active subscription to a new account with
+          &ldquo;Restore&rdquo; on the Subscription plan page, while signed in to the
+          same App Store account.
+        </p>
+        <p>
+          <strong>Family plan.</strong> The Family plan is shared through
+          MealFind&rsquo;s own family feature, not Apple&rsquo;s Family Sharing. Up to
+          four other people can join the subscriber&rsquo;s MealFind family with an
+          invite code. Everyone in the family has the Family plan&rsquo;s features
+          while the subscriber&rsquo;s subscription is active and the subscriber stays
+          in the family. If the subscription ends, or the subscriber leaves the family,
+          the other members go back to whatever plan they have themselves (Basic,
+          unless they pay for a plan of their own). The family&rsquo;s owner can
+          remove members, and any member can leave.
+        </p>
+        <p>
+          <strong>Changes to plans and prices.</strong> We may change the features
+          included in each plan. If a change significantly reduces what a paid plan
+          includes, we will tell you in advance so you can cancel before your next
+          renewal. If we raise a price, the app store will tell you before it applies
+          and, where its rules require, ask for your agreement.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'advertising',
+    heading: 'Advertising',
+    body: (
+      <>
+        <p>
+          MealFind may show advertising provided by Google on the free Basic plan.
+          Adverts are labelled as adverts. We are not responsible for the products or
+          services advertised, or for the advertisers&rsquo; websites.
+        </p>
+        <p>
+          The Premium and Family plans are free of adverts, for everyone they cover,
+          including every member of a Family plan. If your paid plan ends, you return to
+          the Basic plan and may see adverts again.
+        </p>
+        <p>
+          On the Basic plan, we may offer optional rewards, such as extra recipe
+          generations or chat messages, for choosing to watch an advert. Rewards have no
+          cash value, cannot be transferred, are subject to daily limits, and may be
+          changed or withdrawn at any time.
+        </p>
+        <p>
+          How advertising uses your information, and how to choose personalised or
+          non-personalised adverts, is explained in our{' '}
+          <Link href="/privacy#advertising">Privacy Policy</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'families',
+    heading: 'Families',
+    body: (
+      <>
+        <p>
+          A MealFind family is up to five people who share a meal calendar and see each
+          other&rsquo;s liked recipes. You join one with an invite code from a member.
+          Codes expire after seven days, and stop working when anyone leaves the
+          family.
+        </p>
+        <p>
+          Everyone in a family can see the name you use in it and the recipes you like,
+          and any member can add to or change the shared calendar. Only invite people
+          you know. The family&rsquo;s owner can remove members, and you can leave a
+          family at any time.
+        </p>
+      </>
+    ),
+  },
+  {
+    id: 'creator-programme',
+    heading: 'Creator programme',
+    body: (
+      <>
+        <p>
+          If you are accepted as a creator, you can publish recipes in MealFind under
+          your creator name, with a public profile. Your recipes, their photos and your
+          profile can be seen by any MealFind user. The &ldquo;User content&rdquo;
+          clause above applies to everything you publish.
+        </p>
+        <p>
+          You are responsible for the accuracy of your recipes, including their
+          ingredients and allergens. MealFind does not pay creators unless we have
+          agreed otherwise in writing. We may decline an application, and we may remove
+          a recipe or end a creator&rsquo;s access at any time, for example if a recipe
+          is unsafe, inaccurate or breaks these Terms.
         </p>
       </>
     ),
@@ -379,7 +564,9 @@ const sections: LegalSection[] = [
           If you have any questions regarding these Terms, please contact us:
         </p>
         <p>
-          <strong>{siteConfig.name}</strong>
+          <strong>{TRADER.company}</strong>
+          <br />
+          <strong>Registered office:</strong> {TRADER.address}
           <br />
           <strong>Email:</strong>{' '}
           <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
@@ -400,6 +587,11 @@ const summary: LegalAside = {
         <li>Use the app responsibly and lawfully.</li>
         <li>Keep your account secure.</li>
         <li>Respect the rights of other users.</li>
+        <li>
+          Understand that paid plans renew every month until you cancel them through
+          the app store, and that deleting the app or your account does not cancel
+          them.
+        </li>
         <li>
           Understand that recipes, prices, nutritional information, and AI-generated
           content are provided for general information and may not always be
