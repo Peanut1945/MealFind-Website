@@ -4,7 +4,6 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-
 import { useRef, useState } from 'react';
 
 import { ParallaxLayer } from '@/components/motion/ParallaxLayer';
-import { Reveal } from '@/components/motion/Reveal';
 import { PhoneMockup } from '@/components/phone/PhoneMockup';
 import { PhoneScreenshot, SCREENS } from '@/components/phone/PhoneScreenshot';
 import { ScriptAccent } from '@/components/ui/ScriptAccent';
@@ -13,47 +12,58 @@ import { motion as motionTokens } from '@/lib/tokens';
 
 const STEPS = [
   {
-    id: 'swipe',
-    title: 'Swipe your week',
-    body: 'Swipe through dinners picked for your tastes, your macros and your budget. Keep the ones you like and they drop straight into the week: breakfast, lunch and dinner, day by day.',
-    screen: SCREENS.weeklyPlan,
+    id: 'plan',
+    title: 'Plan your week',
+    body: 'Answer eight quick questions (how long, which meals, your budget, where you shop, what you don’t eat) and Basil builds the plan. Or do it by hand: put any recipe on the calendar yourself.',
+    screen: SCREENS.buildPlan,
   },
   {
-    id: 'prices',
-    title: 'Price the whole meal',
-    body: 'Not one product at a time, but the entire recipe, totalled at each supermarket, so you can see at a glance which shop is cheapest for what you are actually cooking.',
-    screen: SCREENS.shoppingListPrices,
+    id: 'portions',
+    title: 'See the price before you commit',
+    body: 'Pick how many you are cooking for and a chart shows what each serving comes to at the till, from one portion up to ten. You buy whole packs, so a serving usually gets cheaper as more of each pack is eaten.',
+    screen: SCREENS.addToPlan,
   },
   {
     id: 'shop',
-    title: 'Shop once, waste nothing',
-    body: 'One list, sorted by recipe or grouped by ingredient type, with the exact quantities your plan needs. Tick items off as you go.',
-    screen: SCREENS.shoppingListAisles,
+    title: 'Shop from one list',
+    body: 'Everything you plan lands in one trolley, priced at Tesco, Sainsbury’s, ASDA and Aldi, with the cheapest named at the top. Sort it by recipe or by aisle; each line tells you which pack to pick up.',
+    screen: SCREENS.shoppingList,
+  },
+  {
+    id: 'cook',
+    title: 'Cook it with Basil',
+    body: 'Cook mode puts one step on the screen at a time, with a timer ready wherever the recipe calls for one. If you get stuck, ask Basil, your sous chef, without leaving the step you are on.',
+    screen: SCREENS.cookMode,
   },
 ] as const;
 
 /**
- * "How it works" — three steps beside a phone that stays pinned while they
+ * "How it works" — four steps beside a phone that stays pinned while they
  * scroll past, swapping its screen to match the step you're reading.
  *
  * The pinning is plain `position: sticky` rather than a scroll-jacking library:
  * it costs nothing, survives resize, and leaves the scrollbar honest. The
- * active step is derived from the section's scroll progress, split into three
- * equal bands.
+ * active step is derived from the step list's scroll progress, split into equal
+ * bands, one a step.
  *
- * Below `lg` the phone un-pins and sits under the steps as a single static
- * mockup — a sticky element inside a short column just judders on mobile.
+ * Below `lg` there is no pinned phone: a sticky element inside a short column
+ * just judders on mobile. Each step carries its own screen under its text
+ * instead, so a phone-sized visitor (most of them) still sees all four.
  */
 export function HowItWorks() {
   const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLOListElement>(null);
   const [activeStep, setActiveStep] = useState(0);
 
   const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    // Start counting when the section's top reaches 70% down the viewport, and
-    // finish when its bottom passes 70% — keeps the swap points aligned with
-    // where the text actually is on screen.
-    offset: ['start 0.7', 'end 0.7'],
+    // The list of steps, not the whole section: its height is the steps' and
+    // nothing else, so an equal band of progress is exactly one step. Measured
+    // against the middle of the viewport, which makes the active step the one
+    // lying across that line: the one being read. (Tracking the section from
+    // 70% down swapped the phone to the next screen while the step it belonged
+    // to was still below the fold.)
+    target: listRef,
+    offset: ['start 0.5', 'end 0.5'],
   });
 
   useMotionValueEvent(scrollYProgress, 'change', (progress) => {
@@ -71,15 +81,13 @@ export function HowItWorks() {
       className="relative overflow-x-clip bg-cream py-20 sm:py-28 lg:py-32"
     >
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <ScriptAccent>how it works</ScriptAccent>
-          {/* The design has no visible h2 here — the script accent above plays
-              that role visually. A real heading still belongs in the outline,
-              so it's present and hidden rather than omitted. */}
-          <h2 id="how-it-works-heading" className="sr-only">
-            How MealFind works
-          </h2>
-        </Reveal>
+        <ScriptAccent>how it works</ScriptAccent>
+        {/* The design has no visible h2 here — the script accent above plays
+            that role visually. A real heading still belongs in the outline,
+            so it's present and hidden rather than omitted. */}
+        <h2 id="how-it-works-heading" className="sr-only">
+          How MealFind works
+        </h2>
 
         <div className="mt-10 grid gap-12 lg:mt-14 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-20">
           {/*
@@ -87,13 +95,13 @@ export function HowItWorks() {
 
             On `lg` each step claims ~68vh and centres its own content rather
             than sitting in a flow with gaps. That gives the column enough total
-            height for the sticky phone to stay pinned across all three steps —
-            with ordinary gaps the column was barely taller than the phone, so
-            the phone un-pinned and scrolled away while step 3 was still being
-            read. A sticky element can only travel as far as its containing
-            block is tall.
+            height for the sticky phone to stay pinned across every step — with
+            ordinary gaps the column was barely taller than the phone, so the
+            phone un-pinned and scrolled away while the last step was still
+            being read. A sticky element can only travel as far as its
+            containing block is tall.
           */}
-          <ol className="flex flex-col gap-14 sm:gap-20 lg:gap-0">
+          <ol ref={listRef} className="flex flex-col gap-14 sm:gap-20 lg:gap-0">
             {STEPS.map((step, index) => {
               const isActive = index === activeStep;
               return (
@@ -140,6 +148,13 @@ export function HowItWorks() {
                       />
                     </span>
                   </div>
+
+                  {/* The step's own screen, for narrow layouts only. */}
+                  <div className="mt-10 flex justify-center lg:hidden">
+                    <PhoneMockup className="w-[248px] sm:w-[280px]" label={step.screen.label}>
+                      <PhoneScreenshot src={step.screen.src} />
+                    </PhoneMockup>
+                  </div>
                 </li>
               );
             })}
@@ -167,15 +182,6 @@ export function HowItWorks() {
                 </PhoneMockup>
               </ParallaxLayer>
             </div>
-          </div>
-
-          {/* Static phone for narrow screens. */}
-          <div className="flex justify-center lg:hidden">
-            <ParallaxLayer speed={40}>
-              <PhoneMockup className="w-[260px]" label={SCREENS.shoppingListPrices.label}>
-                <PhoneScreenshot src={SCREENS.shoppingListPrices.src} />
-              </PhoneMockup>
-            </ParallaxLayer>
           </div>
         </div>
       </div>

@@ -106,7 +106,7 @@ const card = div(
           maxWidth: 860,
           lineHeight: 1.35,
         },
-        'Plan a week of meals, see what each recipe costs at every supermarket, and shop once.',
+        'Plan your week, see what the shop costs at every supermarket, and cook it step by step.',
       ),
     ]),
 
@@ -124,11 +124,14 @@ const card = div(
           fontWeight: 600,
           marginRight: 28,
         },
-        'Join the beta',
+        'Free on the App Store',
       ),
       // Keep in step with `siteConfig.retailers` — this script runs outside the
       // TS build, so it can't import it.
-      div({ key: 'stores', fontSize: 24, color: INK_MUTED }, 'Tesco · Sainsbury’s · ASDA'),
+      div(
+        { key: 'stores', fontSize: 24, color: INK_MUTED },
+        'Tesco · Sainsbury’s · ASDA · Aldi',
+      ),
     ]),
   ],
 );

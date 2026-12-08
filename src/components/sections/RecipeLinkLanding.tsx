@@ -125,12 +125,12 @@ export function RecipeLinkLanding() {
           </>
         ) : (
           /*
-           * Neither store listing is live yet (both `#` in site.ts). Sending
+           * Neither store listing is live (both `#` in site.ts). Sending
            * someone to a dead link is worse than telling them the truth, so
-           * until they're live the second action is the beta sign-up — which is
-           * what the rest of the site offers too.
+           * the second action is the home page's "Get MealFind" section, which
+           * says where things stand.
            */
-          <CTAButton href={siteConfig.links.beta} variant="secondary" size="lg">
+          <CTAButton href={siteConfig.links.getApp} variant="secondary" size="lg">
             Don&rsquo;t have the app?
             <ArrowRight className="size-4" />
           </CTAButton>

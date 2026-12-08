@@ -2,13 +2,13 @@
 
 The marketing site for [MealFind](https://mealfind.co.uk), a free UK recipe app
 that prices a whole recipe across supermarkets instead of one product at a time.
-Plan a week of meals, see what each one costs at Tesco, Sainsbury's and ASDA,
-and shop from a single list.
+Plan a week of meals, see what the shop costs at Tesco, Sainsbury's, ASDA and
+Aldi, shop from a single list and cook it step by step.
 
 This repo is the website only. The app itself lives elsewhere and isn't open
 source (yet).
 
-<img src="preview.webp" alt="The MealFind home page: hero, how it works, recipe box, story and beta signup" width="720">
+<img src="preview.webp" alt="The MealFind home page as it was in mid-2026: hero, how it works, recipe box, story and beta signup" width="720">
 
 ## Running it
 
@@ -70,13 +70,16 @@ App screenshots go in `public/screens/` and get registered in the `SCREENS` map
 above. To swap one out, save the new file over the old one and update the
 `label` if the screen has changed enough to need a different description.
 
-Shoot them at device resolution. The current set is 443x960, which is a bit
-soft on retina; a straight iPhone screenshot at ~1170x2532 is much better.
-Keep the aspect ratio near 1:2.16, because that's what the frame is locked to.
-Leave the iOS status bar in frame too, since the mockup draws its dynamic island
-right over the top of it and the two together look convincingly like a real
-phone. (Two of the current shots have `◀ Safari` in the corner from how they
-were captured. Those want redoing.)
+Shoot them at device resolution and scale them down. The current set (version
+1.4.0, December 2026) is straight iPhone screenshots, 1206x2622, saved as
+780x1696 JPEGs: a little over twice the widest frame on the site, and the size
+`PhoneScreenshot` declares, so change both together. Keep the aspect ratio near
+1:2.16, because that's what the frame is locked to. Leave the iOS status bar in
+frame too, since the mockup draws its dynamic island right over the top of it
+and the two together look convincingly like a real phone.
+
+Check a shot for anything personal before it goes in. The Account tab shows the
+signed-in email address, which is why it isn't on the site.
 
 The logo is all cropped from one master file, `assets/Logo.png`, by
 `scripts/generate-logo-assets.mjs`:
@@ -133,10 +136,11 @@ domain instead of ours.
 
 A few things are deliberately unfinished, so don't be surprised:
 
-- The App Store and Play links in `siteConfig.links` are `#`. While they are,
-  the store buttons render inert instead of linking nowhere.
-- Beta signup opens a `mailto:` with a prefilled subject. No form, no backend.
-  Swap `betaEmail` for a real waitlist URL when there is one.
+- The Play link in `siteConfig.links` is `#` (the App Store one is real). While
+  it is, its store button renders inert instead of linking nowhere, and the
+  closing section offers Android owners a `mailto:` with a prefilled subject
+  (`notifyEmail`) asking to be told when it lands. No form, no backend. Paste
+  the Play URL in and both sort themselves out.
 - `/privacy`, `/cookies` and `/terms` are outlines of the sections each document
   needs, not actual legal copy. All three are `noindex` and kept out of
   `sitemap.ts` until they're written.
@@ -154,11 +158,17 @@ band cites ONS food inflation. There's no "save £X a week" claim anywhere,
 because that needs real beta data behind it before it goes up and the app then
 has to be able to back it up.
 
-Feature copy only describes what version 1.2 actually does. Roadmap things like
-direct supermarket checkout, leftover-ingredient suggestions and the creator
-marketplace aren't mentioned. They go on when they ship.
+Feature copy only describes what the current version (1.4.0) actually does, in
+the app's own names for things. Roadmap things like direct supermarket checkout
+aren't mentioned, and neither is anything built but switched off. They go on
+when they ship. Prices are always called estimates, because they are.
 
 ## Motion and accessibility
+
+Only one thing on the site fades in: the closing call to action (`FinalCTA`),
+through `<Reveal>`. Every other section is there when you reach it, so don't
+wrap new content in `<Reveal>`. The parallax drift, the "How it works" phone
+swapping its screen and the stat counting up are still in.
 
 `prefers-reduced-motion: reduce` is honoured properly, not just faded down.
 Lenis never gets instantiated, Framer transitions become instant via

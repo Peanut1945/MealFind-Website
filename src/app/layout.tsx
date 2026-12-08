@@ -3,7 +3,7 @@ import { Inter, Inter_Tight, Instrument_Serif } from 'next/font/google';
 
 import { Analytics } from '@/components/Analytics';
 import { SmoothScroll } from '@/components/motion/SmoothScroll';
-import { brandProfiles, ogImage, siteConfig } from '@/lib/site';
+import { brandProfiles, isLiveLink, ogImage, siteConfig } from '@/lib/site';
 import { colors } from '@/lib/tokens';
 
 import './globals.css';
@@ -196,21 +196,28 @@ const jsonLd = {
       url: siteConfig.url,
       applicationCategory: 'LifestyleApplication',
       applicationSubCategory: 'Food & Drink',
-      operatingSystem: 'iOS, Android',
+      // Only the store with a live listing. Add Android when Google Play has one.
+      operatingSystem: 'iOS',
       inLanguage: 'en-GB',
-      // Free beta. Update `price` if/when the app becomes paid.
+      // Free to download. Update `price` if/when the download itself is paid.
       offers: {
         '@type': 'Offer',
         price: '0',
         priceCurrency: 'GBP',
-        availability: 'https://schema.org/PreOrder',
+        availability: 'https://schema.org/InStock',
       },
+      ...(isLiveLink(siteConfig.links.appStore)
+        ? { installUrl: siteConfig.links.appStore }
+        : {}),
       featureList: [
         'Weekly meal planning',
-        'Live supermarket price comparison',
-        'Nutrition and macro tracking',
+        'Supermarket price comparison',
+        'Shopping list priced by supermarket',
+        'Step-by-step cook mode with an AI sous chef',
+        'Nutrition goals and macro tracking',
         'Budget-aware recipe discovery',
-        'Consolidated shopping list',
+        'Receipt scanning into a fridge inventory',
+        'Shared family calendar and shopping list',
       ],
       screenshot: `${siteConfig.url}/og.png`,
       publisher: { '@id': `${siteConfig.url}/#org` },

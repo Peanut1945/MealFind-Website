@@ -1,13 +1,16 @@
 # MealFind
 
-> A free UK meal-planning app that prices whole recipes rather than single
-> products. Plan a week of meals, see what each recipe costs at Tesco,
-> Sainsbury's and ASDA, and shop from one consolidated list. Currently in beta
-> on iOS and Android.
+> A UK meal-planning app, free to download, that prices whole recipes rather
+> than single products. Plan a week of meals, see what the shop costs at Tesco,
+> Sainsbury's, ASDA and Aldi, shop from one consolidated list, and cook step by
+> step. On the App Store for iPhone; not yet on Google Play.
 
-MealFind is built by two university students. The product combines four things
-most apps keep separate: recipe discovery, weekly meal planning, live UK
-supermarket price comparison, and nutrition tracking.
+MealFind is built by two university students. The product combines things most
+apps keep separate: recipe discovery, weekly meal planning, UK supermarket price
+comparison, a step-by-step cook mode with an AI sous chef called Basil, and
+nutrition tracking. It also has a fridge filled by scanning receipts, a Learn to
+cook path of quizzes and practice recipes, and a family mode with a shared
+calendar and trolley.
 
 Prices and nutrition figures shown in the app are estimates. Retailer pricing,
 promotions and availability change without notice, so figures should be
@@ -32,7 +35,7 @@ verified before purchase.
 ## Contact
 
 - Email: hello@mealfind.co.uk
-- Beta access: email the address above with the subject "Beta access"
+- App Store: https://apps.apple.com/gb/app/mealfind/id6792030687
 
 ## Notes for automated readers
 

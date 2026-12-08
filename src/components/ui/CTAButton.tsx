@@ -55,7 +55,7 @@ const BASE =
 /**
  * The site's pill button, as an anchor or a real `<button>`.
  *
- * In-page links (`/#beta`) go through `next/link` and are intercepted by Lenis
+ * In-page links (`/#get-the-app`) go through `next/link` and are intercepted by Lenis
  * for smooth scrolling; external links get `target="_blank"` plus the
  * `rel="noopener noreferrer"` pair and a visually-hidden "opens in a new tab".
  *

@@ -8,8 +8,8 @@ interface PhoneMockupProps {
    * and description from the `SCREENS` map:
    *
    * ```tsx
-   * <PhoneMockup label={SCREENS.weeklyPlan.label}>
-   *   <PhoneScreenshot src={SCREENS.weeklyPlan.src} />
+   * <PhoneMockup label={SCREENS.home.label}>
+   *   <PhoneScreenshot src={SCREENS.home.src} />
    * </PhoneMockup>
    * ```
    */
@@ -57,10 +57,11 @@ export function PhoneMockup({
         className="pointer-events-none absolute inset-0 rounded-phone ring-1 ring-white/12 ring-inset"
       />
 
-      {/* Screen. The green well shows through while the screenshot decodes,
-          which is the app's own background colour — so the frame never flashes
-          empty white. */}
-      <div className="relative size-full overflow-hidden rounded-screen bg-app-green">
+      {/* Screen. The cream well shows through while the screenshot decodes,
+          which is near enough the app's own page colour that the frame never
+          flashes a different one. (It was the app's old green until the app
+          went cream.) */}
+      <div className="relative size-full overflow-hidden rounded-screen bg-cream">
         {/* Decorative for AT: the frame's aria-label already describes it. */}
         <div aria-hidden className="size-full">
           {children}

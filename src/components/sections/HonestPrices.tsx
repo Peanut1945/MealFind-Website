@@ -1,16 +1,19 @@
-import { Reveal, RevealItem } from '@/components/motion/Reveal';
 import { ScriptAccent } from '@/components/ui/ScriptAccent';
 import { Section } from '@/components/ui/Section';
 
 /**
- * "Two numbers, both true" — the pricing methodology, explained on the
- * marketing site rather than buried in the app.
+ * "The price you'd pay at the till" — the pricing methodology, explained on
+ * the marketing site rather than buried in the app.
  *
  * This is the section that earns the rest of the page. A recipe needs 50g of
- * butter and the shop sells 250g, so there are two honest answers to "what does
- * this cost" and every comparison tool that quietly picks one looks like it is
- * hiding something. Showing both, and saying why, is the product's whole
- * argument for being trusted with the numbers.
+ * butter and the shop sells 250g, and a price list that charges you for a
+ * fifth of a block is quoting a number nobody can pay. The app prices the
+ * whole pack everywhere (the recipe page, the calendar's servings chart, the
+ * shopping list), so the site says so, and says where the figures are soft.
+ *
+ * Until December 2026 this read "Two numbers, and both of them true": the app
+ * then showed a second, share-of-the-pack price beside the till one. It no
+ * longer does, so neither does this.
  *
  * Deliberately not a claim about being cheapest — it's a claim about being
  * straight with people, which is the one competitors can't copy by dropping a
@@ -19,52 +22,41 @@ import { Section } from '@/components/ui/Section';
 export function HonestPrices() {
   return (
     <Section tone="cream" aria-labelledby="prices-heading">
-      <Reveal stagger>
-        <RevealItem>
-          <ScriptAccent centered>no funny business</ScriptAccent>
-        </RevealItem>
+      <ScriptAccent centered>no funny business</ScriptAccent>
 
-        <RevealItem>
-          <h2
-            id="prices-heading"
-            className="text-balance-heading mx-auto mt-3 max-w-3xl text-center font-display text-[clamp(1.875rem,4.2vw,3rem)] leading-[1.04] font-bold tracking-[-0.04em] text-forest"
-          >
-            Two numbers, and both of them true.
-          </h2>
-        </RevealItem>
+      <h2
+        id="prices-heading"
+        className="text-balance-heading mx-auto mt-3 max-w-3xl text-center font-display text-[clamp(1.875rem,4.2vw,3rem)] leading-[1.04] font-bold tracking-[-0.04em] text-forest"
+      >
+        The price you&rsquo;d pay at the till.
+      </h2>
 
-        <RevealItem>
-          <p className="mx-auto mt-6 max-w-xl text-center text-[0.9375rem] leading-relaxed text-ink-muted">
-            Your recipe needs 50g of butter. The shop sells it in 250g blocks.
-            So what did the recipe cost? There are two honest answers, and
-            MealFind shows you both.
-          </p>
-        </RevealItem>
-      </Reveal>
+      <p className="mx-auto mt-6 max-w-xl text-center text-[0.9375rem] leading-relaxed text-ink-muted">
+        Your recipe needs 50g of butter. The shop sells it in 250g blocks.
+        Nobody can buy a fifth of a block, so MealFind prices the whole
+        one, at every supermarket it compares.
+      </p>
 
-      <Reveal stagger delay={0.1}>
-        <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
-          <RevealItem as="li" className="h-full">
-            <PriceCard
-              label="Basket cost"
-              body="What you actually hand over at the till: whole packs, real prices, no pretending you can buy 50g of butter."
-            />
-          </RevealItem>
-          <RevealItem as="li" className="h-full">
-            <PriceCard
-              label="Per-recipe cost"
-              body="The share of each pack the recipe really uses, so you can compare one dinner against another without the maths."
-            />
-          </RevealItem>
-        </ul>
-      </Reveal>
+      <ul className="mx-auto mt-12 grid max-w-3xl gap-4 sm:grid-cols-2">
+        <li className="h-full">
+          <PriceCard
+            label="Estimated at the till"
+            body="The total is for packs you can actually buy, and every line names the one to pick up, so the number on your list is the number to expect at the checkout."
+          />
+        </li>
+        <li className="h-full">
+          <PriceCard
+            label="Each serving"
+            body="Share that total between the plates it fills and you have the price of a serving. Cook for more and it usually falls, because less of each pack is left over."
+          />
+        </li>
+      </ul>
 
-      <Reveal delay={0.2}>
-        <p className="mx-auto mt-10 max-w-xl text-center text-[0.8125rem] leading-relaxed text-ink-muted/80">
-          Prices refresh daily and every comparison carries the time it was last
-          checked. Spot one that looks wrong and you can report it in a tap.
-        </p>
-      </Reveal>
+      <p className="mx-auto mt-10 max-w-xl text-center text-[0.8125rem] leading-relaxed text-ink-muted/80">
+        Shelf prices move and offers come and go, so every figure is an
+        estimate. Your list says how much of the shop it could price, and
+        marks the lines it had to estimate.
+      </p>
     </Section>
   );
 }

@@ -66,7 +66,7 @@ export const siteConfig = {
    * result. Say the one thing that earns the click and stop.
    */
   description:
-    'Plan a week of meals and see what each recipe costs at Tesco, Sainsbury’s and ASDA. A free UK meal planner with prices, nutrition and one shopping list.',
+    'Plan your meals and see what the shop costs at Tesco, Sainsbury’s, ASDA and Aldi. A free UK meal planner with prices, nutrition and one shopping list.',
   url: process.env.NEXT_PUBLIC_SITE_URL ?? 'https://mealfind.co.uk',
   locale: 'en_GB',
   twitter: '@mealfindapp',
@@ -104,7 +104,7 @@ export const siteConfig = {
   ] as string[],
 
 
-  /** Where beta sign-ups and everything else lands. */
+  /** Where every "get in touch" lands. */
   email: EMAIL,
 
   /** Cloudflare Web Analytics token — empty disables analytics entirely. */
@@ -114,11 +114,11 @@ export const siteConfig = {
   googleSiteVerification: GOOGLE_SITE_VERIFICATION,
 
   /**
-   * Supermarkets the app compares today — the three in the beta's shopping
-   * list. This is a factual claim about what the product does, so a name only
+   * Supermarkets the app compares today, in the order its own store tabs list
+   * them. This is a factual claim about what the product does, so a name only
    * belongs here once its prices are actually live in the app.
    */
-  retailers: ['Tesco', "Sainsbury's", 'ASDA'],
+  retailers: ['Tesco', "Sainsbury's", 'ASDA', 'Aldi'],
 
   /**
    * Store links. `#` means that store has no listing yet. Each store goes live
@@ -129,15 +129,18 @@ export const siteConfig = {
     appStore: 'https://apps.apple.com/gb/app/mealfind/id6792030687',
     googlePlay: '#', // TODO: https://play.google.com/store/apps/details?id=com.vin.mealfind
     /*
-     * Root-relative, like the nav hashes: a bare `#beta` from /about points at
-     * an element that isn't in that document, so the button did nothing there.
+     * The closing "Get MealFind" section, where both store buttons live.
+     * Root-relative, like the nav hashes: a bare `#get-the-app` from /about
+     * points at an element that isn't in that document, so the button did
+     * nothing there.
      */
-    beta: '/#beta',
+    getApp: '/#get-the-app',
     /*
-     * The sign-up action itself. A pre-filled subject means the inbox can sort
-     * beta requests from everything else without a form or a backend.
+     * For whoever is on the store that has no listing yet. A pre-filled subject
+     * means the inbox can sort these from everything else without a form or a
+     * backend.
      */
-    betaEmail: `mailto:${EMAIL}?subject=${encodeURIComponent('Beta access')}`,
+    notifyEmail: `mailto:${EMAIL}?subject=${encodeURIComponent('Tell me when MealFind is on Android')}`,
   },
 
   /**

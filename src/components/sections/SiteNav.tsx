@@ -88,8 +88,8 @@ export function SiteNav() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <CTAButton href={siteConfig.links.beta} size="sm" className="hidden sm:inline-flex">
-            Join the beta
+          <CTAButton href={siteConfig.links.getApp} size="sm" className="hidden sm:inline-flex">
+            Get the app
           </CTAButton>
 
           {/* Mobile menu toggle */}
@@ -164,8 +164,8 @@ export function SiteNav() {
               </li>
             ))}
             <li className="mt-2 sm:hidden">
-              <CTAButton href={siteConfig.links.beta} size="md" className="w-full">
-                Join the beta
+              <CTAButton href={siteConfig.links.getApp} size="md" className="w-full">
+                Get the app
               </CTAButton>
             </li>
           </ul>

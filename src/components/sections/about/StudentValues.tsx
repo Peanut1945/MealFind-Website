@@ -39,8 +39,8 @@ const VALUES = [
 /**
  * "Made by students, for healthy living" — the italic heading and value grid.
  *
- * One of the page's still bands: no entrance reveal, so the sections either
- * side of it get to be the ones that move.
+ * Still, like every band on the page but the closing call to action: no
+ * entrance reveal.
  */
 export function StudentValues() {
   return (
