@@ -1,6 +1,17 @@
 import Image from 'next/image';
 
 /**
+ * The size of every file in `/public/screens/`: iPhone screenshots (1206x2622)
+ * scaled to 780 wide, a little over 2x the widest frame on the site.
+ *
+ * `<PhoneMockup>` cuts its screen to this same shape, so a screenshot fills it
+ * edge to edge with nothing cropped. Change the two together: when the screen
+ * was a different shape from the shots, they were scaled up to cover it and
+ * lost a strip down each side.
+ */
+export const SCREEN_SIZE = { width: 780, height: 1696 } as const;
+
+/**
  * A real screenshot of the app, sized to fill a `<PhoneMockup>` screen.
  *
  * The screenshots include iOS's own status bar, which is why the frame keeps
@@ -25,10 +36,8 @@ export function PhoneScreenshot({
     <Image
       src={src}
       alt=""
-      // The files' own size: iPhone screenshots (1206x2622) scaled to 780 wide,
-      // a little over 2x the widest frame on the site.
-      width={780}
-      height={1696}
+      width={SCREEN_SIZE.width}
+      height={SCREEN_SIZE.height}
       // The frame is at most ~340px wide, and never more than half the viewport
       // on the layouts that show two.
       sizes="(max-width: 640px) 80vw, 340px"

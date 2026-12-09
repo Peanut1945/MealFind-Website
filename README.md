@@ -72,11 +72,13 @@ above. To swap one out, save the new file over the old one and update the
 
 Shoot them at device resolution and scale them down. The current set (version
 1.4.0, December 2026) is straight iPhone screenshots, 1206x2622, saved as
-780x1696 JPEGs: a little over twice the widest frame on the site, and the size
-`PhoneScreenshot` declares, so change both together. Keep the aspect ratio near
-1:2.16, because that's what the frame is locked to. Leave the iOS status bar in
-frame too, since the mockup draws its dynamic island right over the top of it
-and the two together look convincingly like a real phone.
+780x1696 JPEGs: a little over twice the widest frame on the site. That size is
+`SCREEN_SIZE` in `PhoneScreenshot.tsx`, and the phone frame cuts its screen to
+the same shape, so a screenshot shows whole, with nothing cropped off its
+edges. If a new set is a different size, change `SCREEN_SIZE` and every file
+together. Leave the iOS status bar in frame too, since the mockup draws its
+dynamic island right over the top of it and the two together look convincingly
+like a real phone.
 
 Check a shot for anything personal before it goes in. The Account tab shows the
 signed-in email address, which is why it isn't on the site.

@@ -2,6 +2,8 @@ import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
 
+import { SCREEN_SIZE } from './PhoneScreenshot';
+
 interface PhoneMockupProps {
   /**
    * What appears on the screen — a `<PhoneScreenshot>`, which pulls its source
@@ -14,7 +16,7 @@ interface PhoneMockupProps {
    * ```
    */
   children: ReactNode;
-  /** Sizing lives here — e.g. `w-[264px] sm:w-[300px]`. Height follows the ratio. */
+  /** Sizing lives here — e.g. `w-[264px] sm:w-[300px]`. Height follows the screen. */
   className?: string;
   /** Screen-reader description of what the screen shows. Required — the phone
    *  is meaningful content, not decoration. */
@@ -29,8 +31,10 @@ interface PhoneMockupProps {
  * An iPhone-proportioned device frame with an arbitrary screen inside.
  *
  * The frame is pure CSS — no image asset — so it stays crisp at any size and
- * costs nothing to load. Aspect ratio is locked at 1:2.16 (roughly a modern
- * iPhone), so callers only ever set a width.
+ * costs nothing to load. Callers only ever set a width: the screen takes the
+ * shape of the screenshots (`SCREEN_SIZE`) and the frame wraps it, so a
+ * screenshot always shows whole. The frame used to hold a ratio of its own,
+ * which left the screen a little narrower than the shots at every width.
  */
 export function PhoneMockup({
   children,
@@ -42,7 +46,7 @@ export function PhoneMockup({
   return (
     <div
       className={cn(
-        'relative aspect-[1/2.16] w-[264px] shrink-0 rounded-phone',
+        'relative w-[264px] shrink-0 rounded-phone',
         'bg-gradient-to-b from-[#2A2F2B] via-[#171C18] to-[#20261F]',
         'p-[0.55rem]',
         !flat && 'shadow-phone',
@@ -61,9 +65,12 @@ export function PhoneMockup({
           which is near enough the app's own page colour that the frame never
           flashes a different one. (It was the app's old green until the app
           went cream.) */}
-      <div className="relative size-full overflow-hidden rounded-screen bg-cream">
+      <div
+        className="relative w-full overflow-hidden rounded-screen bg-cream"
+        style={{ aspectRatio: `${SCREEN_SIZE.width} / ${SCREEN_SIZE.height}` }}
+      >
         {/* Decorative for AT: the frame's aria-label already describes it. */}
-        <div aria-hidden className="size-full">
+        <div aria-hidden className="absolute inset-0">
           {children}
         </div>
 
