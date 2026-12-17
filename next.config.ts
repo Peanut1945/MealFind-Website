@@ -15,6 +15,45 @@ import type { NextConfig } from 'next';
 /** True only inside App Hosting's build — the variable is set in apphosting.yaml. */
 const FOR_APP_HOSTING = process.env.MEALFIND_BUILD_TARGET === 'apphosting';
 
+/**
+ * ─── The web app ────────────────────────────────────────────────────────────
+ *
+ * The MealFind app, built for a browser, is served from its own Firebase
+ * Hosting site (APP_SITE) and deployed from the app's repository. People reach
+ * it through THIS site: its path here is forwarded there, so it lives at
+ * mealfind.co.uk/<path>/ without a line of it living in this repo, and an app
+ * update never needs a website release.
+ *
+ * WHICH PATH IS NOT WRITTEN HERE, ON PURPOSE. This repository is public and
+ * the app's address is not published, so the rule names a shape, not a path:
+ * any address whose first part is eight lowercase letters and digits
+ * (APP_PATH), and which is not a page of this site, is passed on to the same
+ * address on the app's site. The app answers at its own path; anything else of
+ * that shape gets that site's "not found". Knowing the shape (or APP_SITE)
+ * tells nobody the path.
+ *
+ * No headers are set for it here: the app's site sends its own (noindex, so
+ * search engines leave it out, and no-referrer), and a header rule of this
+ * shape would also land on any eight-character page this site adds later.
+ *
+ * This site's own pages always win: these are ordinary rewrites, which Next.js
+ * only tries once no page or public file matches. So a future page with an
+ * eight-character address still works, with nothing to change here.
+ */
+const APP_SITE = 'https://mealfind-w-d9ddxz9m.web.app';
+/** The first part of the app's address: eight lowercase letters and digits. */
+const APP_PATH = '/:app([a-z0-9]{8})';
+
+/**
+ * The Storage bucket the app reads its price sheet and seasonal sheet from.
+ * A browser may not read a file from another site unless that site allows it,
+ * and the bucket allows nobody, so the app asks for those two files at its own
+ * address (`<path>/__fs/<object>`) and this site passes the request on. The
+ * file's download token travels with it; nothing is readable this way that was
+ * not already.
+ */
+const APP_FILES = 'https://firebasestorage.googleapis.com/v0/b/vinapp-951d6.firebasestorage.app/o';
+
 const nextConfig: NextConfig = {
   /**
    * Two build targets from one codebase:
@@ -70,9 +109,22 @@ const nextConfig: NextConfig = {
   ...(FOR_APP_HOSTING
     ? {
         async rewrites() {
-          // One static page answers every shared recipe id — see src/app/r/page.tsx.
-          // The trailing slash is required under `trailingSlash: true`.
-          return [{ source: '/r/:path+/', destination: '/r/' }];
+          return [
+            // One static page answers every shared recipe id — see src/app/r/page.tsx.
+            // The trailing slash is required under `trailingSlash: true`.
+            { source: '/r/:path+/', destination: '/r/' },
+            // The web app's two data files, passed on to Storage (APP_FILES
+            // above). First, so the rules below don't send it to the app.
+            { source: `${APP_PATH}/__fs/:object*`, destination: `${APP_FILES}/:object*` },
+            // The web app itself, passed on to its own site at the same path
+            // (APP_SITE above). Three shapes of address, because of
+            // `trailingSlash`: its front page, its pages (which this site gives
+            // a trailing slash, as it does its own), and its files (which have
+            // an extension, so are left without one).
+            { source: `${APP_PATH}/`, destination: `${APP_SITE}/:app/` },
+            { source: `${APP_PATH}/:rest*/`, destination: `${APP_SITE}/:app/:rest*/` },
+            { source: `${APP_PATH}/:rest*`, destination: `${APP_SITE}/:app/:rest*` },
+          ];
         },
         async headers() {
           // iOS ignores the association file unless it is served as JSON — see
