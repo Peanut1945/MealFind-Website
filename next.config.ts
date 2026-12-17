@@ -53,6 +53,17 @@ const APP_PATH = '/:app([a-z0-9]{8})';
  * not already.
  */
 const APP_FILES = 'https://firebasestorage.googleapis.com/v0/b/vinapp-951d6.firebasestorage.app/o';
+/**
+ * WHICH files, and only these: one file in the price sheet's folder or in the
+ * seasonal sheet's, as Storage names an object in an address (the folder, an
+ * encoded slash, the file, and no second slash). Not the whole bucket.
+ *
+ * Whatever is passed on is served from THIS domain, with whatever type the
+ * file was stored as, so it is kept to the two folders that hold nothing but
+ * sheets uploaded by hand. A new folder the app needs to read is added here,
+ * by name.
+ */
+const APP_FILE_NAMES = '(?:ingredientPrices|Seasonal)%2[Ff](?:(?!%2[Ff])[^/])+';
 
 const nextConfig: NextConfig = {
   /**
@@ -115,7 +126,7 @@ const nextConfig: NextConfig = {
             { source: '/r/:path+/', destination: '/r/' },
             // The web app's two data files, passed on to Storage (APP_FILES
             // above). First, so the rules below don't send it to the app.
-            { source: `${APP_PATH}/__fs/:object*`, destination: `${APP_FILES}/:object*` },
+            { source: `${APP_PATH}/__fs/:object(${APP_FILE_NAMES})`, destination: `${APP_FILES}/:object` },
             // The web app itself, passed on to its own site at the same path
             // (APP_SITE above). Three shapes of address, because of
             // `trailingSlash`: its front page, its pages (which this site gives
