@@ -16,10 +16,13 @@ env:
       - RUNTIME
 
 runConfig:
-  # Scale to zero when idle. This is a brochure site with no sustained traffic,
-  # so paying to keep an instance warm buys nothing but a faster first byte.
-  # Set to 1 if cold starts become noticeable.
-  minInstances: 0
+  # One instance kept warm. Scaled to zero, the first request after a quiet
+  # spell waited about three seconds for the server to start, and since the web
+  # app is served through this site (next.config.ts, "The web app") that wait
+  # was in front of every first visit to it: its page is never cached, so it
+  # always reaches the server. A warm instance costs a few pounds a month.
+  # Back to 0 to stop paying for it; the only cost is that wait.
+  minInstances: 1
   maxInstances: 100
   cpu: 1
   memoryMiB: 512
