@@ -129,6 +129,14 @@ export const siteConfig = {
     appStore: 'https://apps.apple.com/gb/app/mealfind/id6792030687',
     googlePlay: '#', // TODO: https://play.google.com/store/apps/details?id=com.vin.mealfind
     /*
+     * MealFind in a browser. Served through this domain from the app's own
+     * hosting site (next.config.ts, "The web app"), so it is not a page of this
+     * site: link to it with a plain `<a>`, never `next/link`, which would try to
+     * prefetch it as one. `CTAButton` does that for this address. Written in
+     * full because only the live domain forwards it.
+     */
+    webApp: 'https://mealfind.co.uk/pket2gfc/',
+    /*
      * The closing "Get MealFind" section, where both store buttons live.
      * Root-relative, like the nav hashes: a bare `#get-the-app` from /about
      * points at an element that isn't in that document, so the button did

@@ -94,11 +94,15 @@ export function FinalCTA() {
           <p className="mx-auto mt-9 max-w-xl text-center text-[0.8125rem] leading-relaxed text-ink-muted">
             {appStoreLive && !googlePlayLive && (
               <>
-                On Android? MealFind isn&rsquo;t on Google Play yet.{' '}
+                On Android? MealFind isn&rsquo;t on Google Play yet, but you can{' '}
+                <a href={siteConfig.links.webApp} className={LINK_CLASS}>
+                  use it online
+                </a>
+                .{' '}
                 <a href={siteConfig.links.notifyEmail} className={LINK_CLASS}>
                   Ask us to tell you
                 </a>{' '}
-                the day it is.
+                the day it arrives.
                 <br />
               </>
             )}

@@ -73,8 +73,9 @@ export function SiteNav() {
           </span>
         </Link>
 
-        {/* Desktop links */}
-        <ul className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-8 md:flex">
+        {/* Desktop links. Centred in the bar once there is room beside the two
+            buttons; before that, simply between the logo and them. */}
+        <ul className="hidden items-center gap-5 md:flex lg:absolute lg:left-1/2 lg:-translate-x-1/2 lg:gap-8">
           {siteConfig.nav.map((item) => (
             <li key={item.href}>
               <Link
@@ -88,6 +89,14 @@ export function SiteNav() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <CTAButton
+            href={siteConfig.links.webApp}
+            variant="secondary"
+            size="sm"
+            className="hidden sm:inline-flex"
+          >
+            Use it online
+          </CTAButton>
           <CTAButton href={siteConfig.links.getApp} size="sm" className="hidden sm:inline-flex">
             Get the app
           </CTAButton>
@@ -164,6 +173,16 @@ export function SiteNav() {
               </li>
             ))}
             <li className="mt-2 sm:hidden">
+              <CTAButton
+                href={siteConfig.links.webApp}
+                variant="secondary"
+                size="md"
+                className="w-full"
+              >
+                Use it online
+              </CTAButton>
+            </li>
+            <li className="mt-1 sm:hidden">
               <CTAButton href={siteConfig.links.getApp} size="md" className="w-full">
                 Get the app
               </CTAButton>

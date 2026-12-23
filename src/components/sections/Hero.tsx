@@ -27,8 +27,8 @@ import { isLiveLink, siteConfig } from '@/lib/site';
  * foreground moving most, is what sells the sense of layers.
  *
  * The main button goes straight to the App Store, the one store with a listing.
- * Anyone it can't help (Android, a laptop) has the nav's "Get the app", which
- * lands on the closing section where both stores are spelled out.
+ * Anyone it can't help (Android, a laptop) has "Use it online" beside it, which
+ * opens MealFind in the browser.
  */
 export function Hero() {
   const appStoreLive = isLiveLink(siteConfig.links.appStore);
@@ -61,7 +61,7 @@ export function Hero() {
           <p className="mx-auto mt-6 max-w-lg text-center text-[0.9375rem] leading-relaxed text-ink-muted sm:text-base">
             Plan your week, see what the whole shop costs at each
             supermarket, and cook it one step at a time with Basil, your
-            sous chef. Free on the App Store.
+            sous chef. Free on the App Store and in your browser.
           </p>
 
           <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
@@ -75,7 +75,10 @@ export function Hero() {
                 Get the app
               </CTAButton>
             )}
-            <CTAButton href="#how-it-works" variant="secondary" size="lg">
+            <CTAButton href={siteConfig.links.webApp} variant="secondary" size="lg">
+              Use it online
+            </CTAButton>
+            <CTAButton href="#how-it-works" variant="ghost" size="lg">
               See what it does
               <ArrowRight className="size-4" />
             </CTAButton>

@@ -24,13 +24,12 @@ const FOR_APP_HOSTING = process.env.MEALFIND_BUILD_TARGET === 'apphosting';
  * mealfind.co.uk/<path>/ without a line of it living in this repo, and an app
  * update never needs a website release.
  *
- * WHICH PATH IS NOT WRITTEN HERE, ON PURPOSE. This repository is public and
- * the app's address is not published, so the rule names a shape, not a path:
- * any address whose first part is eight lowercase letters and digits
+ * The site links to it ("Use it online", `links.webApp` in src/lib/site.ts).
+ * The rule here names a shape, not that path, from when the address was not
+ * published: any address whose first part is eight lowercase letters and digits
  * (APP_PATH), and which is not a page of this site, is passed on to the same
  * address on the app's site. The app answers at its own path; anything else of
- * that shape gets that site's "not found". Knowing the shape (or APP_SITE)
- * tells nobody the path.
+ * that shape gets that site's "not found".
  *
  * No headers are set for it here: the app's site sends its own (noindex, so
  * search engines leave it out, and no-referrer), and a header rule of this

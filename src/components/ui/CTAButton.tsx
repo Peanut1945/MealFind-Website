@@ -2,6 +2,7 @@ import Link from 'next/link';
 import type { ReactNode } from 'react';
 
 import { cn } from '@/lib/cn';
+import { siteConfig } from '@/lib/site';
 
 type Variant = 'primary' | 'secondary' | 'light' | 'ghost' | 'danger';
 type Size = 'sm' | 'md' | 'lg';
@@ -61,7 +62,8 @@ const BASE =
  *
  * Non-navigational schemes (`mailto:`, `tel:`) render a bare `<a>` — there's no
  * route to prefetch or client-side transition to make, and handing them to the
- * router only invites it to try.
+ * router only invites it to try. The web app gets the same: it shares this
+ * domain but isn't one of this site's pages.
  */
 export function CTAButton({
   children,
@@ -82,7 +84,7 @@ export function CTAButton({
       ? { target: '_blank' as const, rel: 'noopener noreferrer' }
       : {};
 
-    if (/^(mailto|tel):/.test(href)) {
+    if (/^(mailto|tel):/.test(href) || href === siteConfig.links.webApp) {
       return (
         <a href={href} className={classes} {...aria}>
           {children}
