@@ -37,7 +37,7 @@ const VALUES = [
 ];
 
 /**
- * "Made by students, for healthy living" — the italic heading and value grid.
+ * "Made by students, for healthy living" — the heading and value grid.
  *
  * Still, like every band on the page but the closing call to action: no
  * entrance reveal.
@@ -49,11 +49,7 @@ export function StudentValues() {
         id="students-heading"
         className="text-balance-heading mx-auto max-w-3xl text-center font-display text-[clamp(1.875rem,4.2vw,3rem)] leading-[1.08] font-bold tracking-[-0.04em] text-forest"
       >
-        Made by{' '}
-        <em className="font-accent font-normal tracking-[0.01em] text-moss">
-          students
-        </em>
-        , for healthy living.
+        Made by students, for healthy living.
       </h2>
 
       {/* Short rule under the heading — the app screen's divider. */}

@@ -50,6 +50,10 @@ export function SiteNav() {
       onKeyDown={(event) => {
         if (event.key === 'Escape') setMenuOpen(false);
       }}
+      // Any link in the bar, the logo included, puts the menu away.
+      onClick={(event) => {
+        if ((event.target as HTMLElement).closest('a')) setMenuOpen(false);
+      }}
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,backdrop-filter] duration-300',
         scrolled
@@ -166,7 +170,6 @@ export function SiteNav() {
                 <Link
                   href={item.href}
                   className="block rounded-xl px-3 py-3 text-[0.9375rem] font-medium text-forest transition-colors hover:bg-forest/5"
-                  onClick={() => setMenuOpen(false)}
                 >
                   {item.label}
                 </Link>
