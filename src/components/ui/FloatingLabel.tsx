@@ -4,12 +4,12 @@ import { cn } from '@/lib/cn';
 
 interface FloatingLabelProps {
   children: ReactNode;
-  /** Small leading glyph — a dot, price or icon. */
+  /** Small leading glyph, a price or icon. */
   leading?: ReactNode;
   /**
    * Draw the card behind the text: paper fill, hairline border, soft float
-   * shadow. On by default only in the hero, where the labels overlap the radial
-   * wash and the phone and need to lift off the background to stay readable.
+   * shadow. On by default only in the hero, where the labels overlap the
+   * phone and need to lift off it to stay readable.
    * Elsewhere they sit on flat cream, where bare text is enough.
    */
   chrome?: boolean;

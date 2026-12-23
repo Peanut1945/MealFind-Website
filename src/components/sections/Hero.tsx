@@ -38,12 +38,6 @@ export function Hero() {
       className="relative overflow-x-clip pt-32 pb-16 sm:pt-40 sm:pb-24"
       aria-labelledby="hero-heading"
     >
-      {/* Soft radial wash behind the phone. Decorative. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-[22rem] -z-10 mx-auto h-[34rem] max-w-3xl rounded-full bg-app-green/25 blur-[110px]"
-      />
-
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         {/* Copy block, drifting up gently as it leaves. */}
         <ParallaxLayer source="page" speed={-56} pageRange={[0, 700]}>
@@ -105,12 +99,7 @@ export function Hero() {
             pageRange={[0, 900]}
             className="pointer-events-none absolute top-[14%] right-[calc(50%-13.5rem)] hidden sm:block lg:right-[calc(50%-17rem)]"
           >
-            <FloatingLabel
-              chrome
-              leading={<span className="size-1.5 rounded-full bg-app-green-deep" />}
-            >
-              Basil, your sous chef
-            </FloatingLabel>
+            <FloatingLabel chrome>Basil, your sous chef</FloatingLabel>
           </ParallaxLayer>
 
           <ParallaxLayer

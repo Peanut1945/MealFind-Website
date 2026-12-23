@@ -16,12 +16,6 @@ export function AboutHero() {
       className="relative overflow-x-clip pt-32 pb-16 sm:pt-40 sm:pb-20"
       aria-labelledby="about-heading"
     >
-      {/* Soft radial wash, mirroring the home hero. Decorative. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-x-0 top-24 -z-10 mx-auto h-[26rem] max-w-2xl rounded-full bg-app-green/25 blur-[110px]"
-      />
-
       {/* Oversized leaf drifting behind the headline. Furthest layer, so it
           travels least and stays out of the reading path. */}
       <ParallaxLayer

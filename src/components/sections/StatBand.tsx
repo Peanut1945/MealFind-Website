@@ -1,7 +1,6 @@
 'use client';
 
 import { CountUp } from '@/components/motion/CountUp';
-import { ParallaxLayer } from '@/components/motion/ParallaxLayer';
 
 /**
  * The full-bleed forest band carrying the headline stat.
@@ -28,14 +27,6 @@ export function StatBand() {
       aria-labelledby="stat-heading"
       className="relative overflow-hidden bg-forest py-20 text-cream sm:py-24"
     >
-      {/* Oversized decorative glow, drifting slowly behind the copy. */}
-      <ParallaxLayer
-        speed={60}
-        className="pointer-events-none absolute -top-24 left-1/2 -z-0 h-[26rem] w-[46rem] -translate-x-1/2 rounded-full bg-lime-accent/10 blur-[90px]"
-      >
-        <span />
-      </ParallaxLayer>
-
       <div className="relative mx-auto flex w-full max-w-5xl flex-col items-center gap-6 px-5 text-center sm:px-8 lg:flex-row lg:gap-14 lg:text-left">
         <p
           id="stat-heading"
